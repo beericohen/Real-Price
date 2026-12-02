@@ -4,7 +4,6 @@
     python main.py --from-step training   # continue from a step (earlier results are reused)
     python main.py --only eda             # run a single step
     python main.py --skip-eda             # skip the charts (they take a while)
-    python main.py --demo                 # test the whole pipeline on synthetic data (no real data needed)
 """
 import argparse
 import logging
@@ -20,7 +19,6 @@ def parse_args():
     parser.add_argument("--only", choices=STEP_NAMES, help="run just this step")
     parser.add_argument("--from-step", choices=STEP_NAMES, help="start from this step")
     parser.add_argument("--skip-eda", action="store_true", help="skip the chart generation")
-    parser.add_argument("--demo", action="store_true", help="generate synthetic data in demo_workspace/ and run on it")
     return parser.parse_args()
 
 
@@ -38,12 +36,9 @@ def choose_steps(args) -> list[str]:
 def main() -> None:
     args = parse_args()
 
-    # config.py reads this variable when it is imported, so it must be set BEFORE the imports below.
-    if args.demo:
-        os.environ["REALPRICE_DEMO"] = "1"
 
-    from realprice import build_website, cleaning, config, demo_data, eda, enrichment, exporting, preprocessing, training
-    from realprice.utils import setup_logging
+    from src import build_website, cleaning, config, demo_data, eda, enrichment, exporting, preprocessing, training
+    from src.utils import setup_logging
 
     setup_logging()
     log = logging.getLogger("main")
@@ -56,9 +51,6 @@ def main() -> None:
         "exporting": exporting.run,
         "build_website": build_website.run,
     }
-
-    if args.demo:
-        demo_data.generate()
 
     for name in choose_steps(args):
         log.info("=" * 20 + f" step: {name} " + "=" * 20)

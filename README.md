@@ -119,7 +119,6 @@ Real-Price/
 │   ├── training.py            step 5
 │   ├── exporting.py           step 6
 │   ├── build_website.py       step 7
-│   ├── demo_data.py           synthetic data for `python main.py --demo`
 │   └── diagnose_gush.py       finds where a missing gush gets lost
 ├── website/                   the website (static, Hebrew, right-to-left)
 │   ├── index.html             the page
@@ -167,14 +166,6 @@ python main.py --skip-eda               # without the charts
 This overwrites the graphs, the trained models and `website/data/`. The raw deal files go into `data/raw/`
 (`.csv`, `.xlsx` or `.zip`).
 
-**Try the pipeline without the real data:**
-
-```bash
-python main.py --demo
-```
-
-generates a small synthetic data set in `demo_workspace/` and runs every step on it in about a minute, with tiny
-models. It never touches the real data or `website/data/`, so it is safe to run at any time.
 
 ## Limitations
 

@@ -102,8 +102,6 @@ def finalise_types(df):
 
 
 # The order matters.
-# Note: statistical outlier removal (percentiles of price per sqm and area) is NOT done here. It needs
-# statistics, so it happens after the train / test split, using the train data only (see features.py).
 RULES = [drop_unused_columns, coerce_types, blank_invalid_year, drop_empty_rows, drop_zero_rows, drop_duplicates,
          keep_full_ownership, keep_residential, drop_out_of_range, finalise_types]
 
@@ -114,7 +112,7 @@ def run() -> pd.DataFrame:
     for rule in RULES:
         before = len(df)
         df = rule(df)
-        log.info("%-22s removed %9d rows -> %d left", rule.__name__, before - len(df), len(df))
+        log.info("%-22s removed %9d rows -> %d left", rule.__name__, (before - len(df)), len(df))
     write_csv(df, cfg.CLEANED_CSV)
     log.info("cleaned dataset: %d rows -> %s", len(df), cfg.CLEANED_CSV)
     return df

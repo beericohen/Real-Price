@@ -33,7 +33,6 @@ def load_json(path: Path):
 
 
 def read_table(path: Path) -> pd.DataFrame:
-    """Read a csv / txt / xlsx file. Old Israeli files are often cp1255 (Windows Hebrew) instead of UTF-8."""
     if path.suffix.lower() in (".xlsx", ".xls"):
         return pd.read_excel(path)
     for encoding in ("utf-8-sig", "cp1255"):
@@ -45,13 +44,12 @@ def read_table(path: Path) -> pd.DataFrame:
 
 
 def extract_zips(folder: Path) -> None:
-    """Unpack every .zip in `folder` into the same folder (e.g. the 'download all as ZIP' archive)."""
     for archive in folder.glob("*.zip"):
         with zipfile.ZipFile(archive) as zf:
             zf.extractall(folder)
 
 
-# ---------------------------------------------------------------- column names
+#column names
 def normalise_columns(df: pd.DataFrame) -> pd.DataFrame:
     """Lower-case the column names, strip spaces / BOM and use "_" instead of spaces, so matching is forgiving."""
     df = df.copy()

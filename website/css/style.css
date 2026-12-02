@@ -1734,7 +1734,7 @@ input[type="range"]::-moz-range-thumb {
 
 .model-grid {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: 18px;
 }
 
@@ -1742,28 +1742,35 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  min-width: 0;
 }
 
 .model-card {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 10px;
-  padding: 10px;
+  padding: 0; 
   background: transparent;
   border: 0;
 }
 
+.model-stat {
+  padding: 16px;
+  min-width: 0;
+}
+
 .model-stat strong {
   display: block;
-  font: 700 1.8rem var(--font-display);
+  font: 700 clamp(1.15rem, 1.5vw, 1.4rem) var(--font-display);
   color: var(--accent);
   direction: ltr;
   unicode-bidi: isolate;
   text-align: start;
+  white-space: nowrap;
 }
 
 .model-stat.trained strong {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .model-stat span {

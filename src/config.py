@@ -10,11 +10,7 @@ from pathlib import Path
 # ---------------------------------------------------------------- folders
 ROOT = Path(__file__).resolve().parent.parent
 
-# `python main.py --demo` sets REALPRICE_DEMO=1 *before* this module is imported.
-# Demo mode works on synthetic data in a throw-away folder, with tiny model sizes,
-# and never touches the real data or the real website files.
-DEMO = os.environ.get("REALPRICE_DEMO") == "1"
-WORKSPACE = ROOT / "demo_workspace" if DEMO else ROOT
+WORKSPACE = ROOT
 
 DATA_RAW = WORKSPACE / "data" / "raw"            # the 51 deal files (csv / xlsx / zip)
 DATA_EXTERNAL = WORKSPACE / "data" / "external"  # parcels, schools, transit (downloaded once, then cached)
@@ -23,9 +19,7 @@ MODELS_DIR = WORKSPACE / "models"
 EDA_DIR = WORKSPACE / "reports" / "eda"
 TRAINING_DIR = WORKSPACE / "reports" / "training"
 WEBSITE_DIR = ROOT / "website"
-# The generated .js data files of the website. In demo mode they go to the workspace so that
-# the demo can never overwrite the real model that the website ships with.
-WEBSITE_DATA_DIR = WORKSPACE / "website_data" if DEMO else WEBSITE_DIR / "data"
+WEBSITE_DATA_DIR = WEBSITE_DIR / "data"
 
 # ---------------------------------------------------------------- files produced by the pipeline steps
 CLEANED_CSV = DATA_PROCESSED / "cleaned.csv"              # step 1 output
@@ -138,13 +132,13 @@ QUANTILES = {"low": 0.10, "high": 0.90}   # the price range on the website is th
 VAL_FRACTION = 0.15          # part of train used for early stopping and for the blend weights
 REFIT_ON_ALL = True          # after the honest test evaluation, retrain on train + test for production
 PERMUTATION_ROWS = 4_000     # rows used for the feature-importance plot
-WEB_MAX_ITER = 60 if DEMO else 800   # number of trees of the website model
+WEB_MAX_ITER =  800   # number of trees of the website model
 
 HGB_PARAMS = dict(min_samples_leaf=20, l2_regularization=2.0, learning_rate=0.03, early_stopping=True,
-                  max_iter=80 if DEMO else 1500, n_iter_no_change=40, validation_fraction=0.1)
-CATBOOST_PARAMS = dict(iterations=80 if DEMO else 2500, learning_rate=0.06, depth=8, l2_leaf_reg=3.0,
+                  max_iter=1500, n_iter_no_change=40, validation_fraction=0.1)
+CATBOOST_PARAMS = dict(iterations=2500, learning_rate=0.06, depth=8, l2_leaf_reg=3.0,
                        loss_function="RMSE", od_type="Iter", od_wait=100, verbose=False, thread_count=-1)
-LGBM_PARAMS = dict(n_estimators=80 if DEMO else 3000, learning_rate=0.03, num_leaves=127, min_child_samples=20,
+LGBM_PARAMS = dict(n_estimators=3000, learning_rate=0.03, num_leaves=127, min_child_samples=20,
                    reg_lambda=2.0, subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1)
 
 # ---------------------------------------------------------------- charts
